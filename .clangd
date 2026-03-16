@@ -1,0 +1,47 @@
+# Clangd configuration for llama.cpp speedrun
+# This file helps clangd (the language server) understand the project structure
+
+CompileFlags:
+  # Add any additional compiler flags for clangd
+  Add: 
+    - -std=c++17
+    - -std=c11
+    - -Wall
+    - -Wextra
+    - -Wpedantic
+  
+  # Remove flags that clangd doesn't understand
+  Remove:
+    - -fno-tree-vectorize
+    - -march=native
+
+Index:
+  # Enable background indexing for better code navigation
+  Background: Build
+
+Diagnostics:
+  # Enable all diagnostics
+  UnusedIncludes: Strict
+  MissingIncludes: Strict
+
+InlayHints:
+  # Enable inlay hints for better code understanding
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+
+---
+# Per-file configuration
+If:
+  PathMatch: .*\.c$
+CompileFlags:
+  Add:
+    - -std=c11
+
+---
+If:
+  PathMatch: .*\.cpp$
+CompileFlags:
+  Add:
+    - -std=c++17
+    - -xc++

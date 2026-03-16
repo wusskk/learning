@@ -1,0 +1,9 @@
+.cache
+.vscode
+.idea
+.claude
+.trae
+.venv
+.agent
+
+build
